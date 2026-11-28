@@ -146,6 +146,39 @@
     .barra{transition:none}
     .punto.late{animation:none}
   }
+
+  /* En vertical las dos columnas no dejan ancho para los nombres: pasa a una
+     sola, y se libera el alto que ocupaban encabezado y pie. */
+  @media (max-width:720px){
+    header{padding:10px 14px 0}
+    .fila{gap:10px;align-items:flex-start}
+    h1{font-size:17px;line-height:1.12}
+    .kicker{font-size:9.5px;margin:0 0 3px;letter-spacing:.08em}
+    .cifras{gap:14px}
+    .cifra b{font-size:22px}
+    .cifra span{font-size:8.5px}
+    .arco{height:9px;margin-top:8px}
+
+    main{padding:8px 14px 0}
+    /* Las dos columnas desaparecen como cajas y sus filas quedan en una
+       sola lista, que reparte el alto disponible entre los 20 proyectos. */
+    .cols{display:flex;flex-direction:column;gap:0;height:100%}
+    .col{display:contents}
+
+    .item{
+      grid-template-columns:24px minmax(0,1fr);
+      gap:0 7px;padding:1px 0;
+    }
+    .puesto{font-size:12px}
+    .nom{font-size:13px}
+    .votos{font-size:13.5px}
+    .mesas{font-size:9.5px}
+    .riel{height:6px}
+    .corte{margin-left:31px;gap:7px}
+    .corte span{font-size:9px;letter-spacing:.06em}
+
+    footer{display:none}               /* la votación ya cerró: no hay nada que sumar */
+  }
 </style>
 </head>
 <body>
